@@ -77,10 +77,12 @@ Add one row for each role invocation or important correction. Preserve each prom
 
 ## Manual Browser Observation
 
-- Command and URL: `<actual command and discovered URL>`
-- Flow exercised: `<list -> filter -> create>`
-- Observed result: `<what actually happened>`
-- Unverified or incomplete behavior: `<none or short list>`
+## Manual Browser Observation
+
+- Command and URL: `npm run dev` → http://localhost:5173/ (Chrome)
+- Flow exercised: `list -> create form -> invalid date -> create -> filter (Planned)`
+- Observed result: список загрузился из мока (3 сессии: название, статус, дата/время); форма открывается по Create session; при прошедшей дате (01/12/2026 23:43) показано «Date and time must be in the future»; сессия «Test» на 09/12/2026 23:43 создана и появилась в списке со статусом Planned; фильтр Planned показывает только 2 сессии со статусом Planned.
+- Unverified or incomplete behavior: индикатор «Loading sessions…» визуально не зафиксирован (задержка ~400 мс); ошибка длины названия и ошибка загрузки списка вручную не проверялись — покрыты автотестами; во встроенном браузере Claude Desktop страница пустая (Service Worker MSW не регистрируется), в Chrome работает.
 
 ## Completion
 
